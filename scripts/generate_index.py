@@ -138,11 +138,11 @@ summary: Public archive of concise AI research digests.
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="section-kicker">Public archive · editorial research digest</p>
-      <h1>AI research briefs, organized for fast reading.</h1>
+      <p class="section-kicker">The research archive</p>
+      <h1>AI research briefs.</h1>
       <p>
-        Dated issues covering strong new work in AI, ML, LLMs, agents, recommender systems,
-        and adjacent engineering research, shaped for applied builders rather than hype cycles.
+        A reading list for engineers. Explore papers on language models, agents,
+        evaluation and recommender systems, with practical takeaways and caveats.
       </p>
       <div class="hero-actions">
         <a class="button primary" href="{digests[0]['path'] if digests else '#'}">Open latest brief</a>
@@ -150,8 +150,9 @@ summary: Public archive of concise AI research digests.
       </div>
     </div>
     <aside class="hero-panel">
-      <p class="section-kicker">Our method</p>
-      <h2>Concise by default.</h2>
+      <img src="assets/ai-research-briefs.webp" alt="" width="960" height="480">
+      <details>
+      <summary>How we select papers</summary>
       <p>
         Each issue groups related work by theme, flags stronger papers first, and keeps caveats
         visible when source freshness or review status is weak.
@@ -161,6 +162,7 @@ summary: Public archive of concise AI research digests.
         <li>Theme-first structure for skimmability</li>
         <li>Ratings, reading-time estimates, and practical takeaways</li>
       </ul>
+      </details>
     </aside>
   </div>
 </section>
@@ -276,6 +278,11 @@ summary: Public archive of concise AI research digests.
             '  <div class="archive-status-note">',
             '    <p><strong>Publishing rhythm:</strong> the Codex pipeline scans on Monday, Wednesday, and Friday mornings in Melbourne time and only posts when the issue clears the quality bar.</p>',
             '    <p class="archive-status-subtle">Every brief is meant to read like a durable research ledger entry rather than a feed item.</p>',
+            '  </div>',
+            '  <div class="issue-filter" hidden>',
+            '    <label for="issue-query">Find an issue</label>',
+            '    <input id="issue-query" type="search" placeholder="Theme or date, e.g. safety or 2026-10">',
+            '    <output for="issue-query" aria-live="polite"></output>',
             '  </div>',
             '  <div class="archive-ledger">',
             '    <div class="archive-ledger-head">',

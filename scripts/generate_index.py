@@ -151,6 +151,15 @@ summary: Public archive of concise AI research digests.
     </div>
     <aside class="hero-panel">
       <img src="assets/ai-research-briefs.webp" alt="" width="960" height="480">
+      <div class="issue-reader" hidden>
+        <div class="issue-turn">
+          <button type="button" aria-label="Older issue">←</button>
+          <strong aria-live="polite"></strong>
+          <button type="button" aria-label="Newer issue">→</button>
+        </div>
+        <p></p>
+        <a>Read this issue ↗</a>
+      </div>
       <details>
       <summary>How we select papers</summary>
       <p>

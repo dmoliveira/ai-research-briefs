@@ -18,4 +18,28 @@ if (filter) {
   window.addEventListener("pageshow", update);
   filter.hidden = false;
   update();
+
+  const reader = document.querySelector(".issue-reader");
+  if (reader && issues.length) {
+    const [older, newer] = reader.querySelectorAll("button");
+    let position = 0;
+    function turn(next) {
+      position = next;
+      const { row } = issues[position];
+      const date = row.querySelector(".archive-date").textContent;
+      reader.querySelector("strong").textContent = new Date(`${date}T00:00Z`).toLocaleDateString("en-AU", {
+        day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+      });
+      reader.querySelector("p").textContent = row.querySelector(".archive-theme-labels").textContent;
+      const link = reader.querySelector("a");
+      link.href = row.querySelector(".archive-open").href;
+      link.textContent = `Read ${row.querySelector(".archive-count").textContent} ↗`;
+      older.disabled = position === issues.length - 1;
+      newer.disabled = position === 0;
+    }
+    older.onclick = () => turn(position + 1);
+    newer.onclick = () => turn(position - 1);
+    turn(0);
+    reader.hidden = false;
+  }
 }
